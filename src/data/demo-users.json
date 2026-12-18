@@ -1,0 +1,26 @@
+{
+  "password": "CrystalDemo#2026",
+  "manager": { "employee_code": "CG-DEMO-M01", "full_name": "Priya Sharma", "email": "manager@crystal-demo.example", "department": "Management", "designation": "Operations Manager" },
+  "employees": [
+    { "employee_code": "CG-DEMO-001", "full_name": "Aarav Mehta", "email": "aarav.mehta@crystal-demo.example", "department": "Operations", "designation": "Operations Executive" },
+    { "employee_code": "CG-DEMO-002", "full_name": "Diya Nair", "email": "diya.nair@crystal-demo.example", "department": "Operations", "designation": "Shift Supervisor" },
+    { "employee_code": "CG-DEMO-003", "full_name": "Kabir Singh", "email": "kabir.singh@crystal-demo.example", "department": "Operations", "designation": "Operations Analyst" },
+    { "employee_code": "CG-DEMO-004", "full_name": "Isha Kapoor", "email": "isha.kapoor@crystal-demo.example", "department": "Operations", "designation": "Operations Coordinator" },
+    { "employee_code": "CG-DEMO-005", "full_name": "Rohan Desai", "email": "rohan.desai@crystal-demo.example", "department": "Logistics", "designation": "Fleet Coordinator" },
+    { "employee_code": "CG-DEMO-006", "full_name": "Ananya Iyer", "email": "ananya.iyer@crystal-demo.example", "department": "Logistics", "designation": "Route Planner" },
+    { "employee_code": "CG-DEMO-007", "full_name": "Vikram Rao", "email": "vikram.rao@crystal-demo.example", "department": "Logistics", "designation": "Dispatch Executive" },
+    { "employee_code": "CG-DEMO-008", "full_name": "Meera Joshi", "email": "meera.joshi@crystal-demo.example", "department": "Logistics", "designation": "Logistics Analyst" },
+    { "employee_code": "CG-DEMO-009", "full_name": "Arjun Patel", "email": "arjun.patel@crystal-demo.example", "department": "Warehouse", "designation": "Warehouse Associate" },
+    { "employee_code": "CG-DEMO-010", "full_name": "Sneha Reddy", "email": "sneha.reddy@crystal-demo.example", "department": "Warehouse", "designation": "Inventory Controller" },
+    { "employee_code": "CG-DEMO-011", "full_name": "Karan Malhotra", "email": "karan.malhotra@crystal-demo.example", "department": "Warehouse", "designation": "Cold Room Technician" },
+    { "employee_code": "CG-DEMO-012", "full_name": "Pooja Bansal", "email": "pooja.bansal@crystal-demo.example", "department": "Warehouse", "designation": "Warehouse Supervisor" },
+    { "employee_code": "CG-DEMO-013", "full_name": "Neha Gupta", "email": "neha.gupta@crystal-demo.example", "department": "Quality", "designation": "QA Analyst" },
+    { "employee_code": "CG-DEMO-014", "full_name": "Rahul Verma", "email": "rahul.verma@crystal-demo.example", "department": "Quality", "designation": "Temperature Compliance Officer" },
+    { "employee_code": "CG-DEMO-015", "full_name": "Tanvi Shah", "email": "tanvi.shah@crystal-demo.example", "department": "Quality", "designation": "QA Associate" },
+    { "employee_code": "CG-DEMO-016", "full_name": "Yash Chawla", "email": "yash.chawla@crystal-demo.example", "department": "Quality", "designation": "Food Safety Officer" },
+    { "employee_code": "CG-DEMO-017", "full_name": "Simran Kaur", "email": "simran.kaur@crystal-demo.example", "department": "Sales & Accounts", "designation": "Account Executive" },
+    { "employee_code": "CG-DEMO-018", "full_name": "Aditya Menon", "email": "aditya.menon@crystal-demo.example", "department": "Sales & Accounts", "designation": "Sales Coordinator" },
+    { "employee_code": "CG-DEMO-019", "full_name": "Riya Saxena", "email": "riya.saxena@crystal-demo.example", "department": "Sales & Accounts", "designation": "Accounts Associate" },
+    { "employee_code": "CG-DEMO-020", "full_name": "Dev Khanna", "email": "dev.khanna@crystal-demo.example", "department": "Sales & Accounts", "designation": "Billing Analyst" }
+  ]
+}

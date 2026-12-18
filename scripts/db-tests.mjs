@@ -21,7 +21,7 @@ const e2 = await mk(demo.employees[1].email)
 const anonC = createClient(url, anon, { auth: { persistSession: false } })
 const { data: me1 } = await e1.from('employees').select('*').single()
 const { data: me2 } = await e2.from('employees').select('*').single()
-const { data: mgrRow } = await mgr.from('employees').select('*').single()
+const { data: mgrRow } = await mgr.from('employees').select('*').eq('email', demo.manager.email).single()
 // a month with no seeded review: two years ago is allowed (past) and never seeded
 const TEST_MONTH = '2024-01-01'
 await admin.from('performance_reviews').delete().eq('review_month', TEST_MONTH)

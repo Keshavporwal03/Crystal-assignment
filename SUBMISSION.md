@@ -4,7 +4,7 @@
 |---|---|
 | Hosted application URL | **Pending** – not yet deployed to Vercel |
 | GitHub repository | https://github.com/Keshavporwal03/Crystal-assignment |
-| Supabase project reference | **Pending** – project not yet created |
+| Supabase project reference | `lfoybuklqvpfqscwvzrl` (https://lfoybuklqvpfqscwvzrl.supabase.co, eu-west-1, free plan) |
 | Technical document | [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md) |
 | AI implementation note | [AI_IMPLEMENTATION_NOTE.md](AI_IMPLEMENTATION_NOTE.md) |
 | Test report | [TEST_REPORT.md](TEST_REPORT.md) |

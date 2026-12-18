@@ -13,7 +13,7 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const GEMINI_KEY = Deno.env.get('GEMINI_API_KEY') ?? ''
-const MODELS = [...new Set([Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'])]
+const MODELS = [...new Set([Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.5-flash-lite', 'gemini-3.8-flash'])]
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -48,10 +48,13 @@ const BANNED = /\b(terminat\w*|fire[ds]?|firing|dismiss\w*|lay\s?-?offs?|laid of
 
 async function callGemini(task: string, data: unknown): Promise<{ result: any; model: string }> {
   if (!GEMINI_KEY) throw new Error('GEMINI_API_KEY is not configured')
+  const errs: string[] = []
   let lastErr = 'unknown error'
   for (const model of MODELS) {
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      let res!: Response
+      for (let attempt = 0; attempt < 3; attempt++) {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
         signal: AbortSignal.timeout(25000),
@@ -60,22 +63,25 @@ async function callGemini(task: string, data: unknown): Promise<{ result: any; m
           contents: [{ role: 'user', parts: [{ text: `${task}\n\nDATA (JSON):\n${JSON.stringify(data)}` }] }],
           generationConfig: { temperature: 0.3, maxOutputTokens: 4096, responseMimeType: 'application/json' },
         }),
-      })
+        })
+        if ((res.status === 503 || res.status === 429) && attempt < 2) { await new Promise((r) => setTimeout(r, 2500 * (attempt + 1))); continue } // transient overload: retry
+        break
+      }
       if (!res.ok) {
-        lastErr = `${model}: HTTP ${res.status}`
+        lastErr = `${model}: HTTP ${res.status}`; errs.push(lastErr)
         continue // try next model (different quota / availability)
       }
       const body = await res.json()
-      const text = body?.candidates?.[0]?.content?.parts?.map((p: any) => p.text ?? '').join('') ?? ''
-      if (!text) { lastErr = `${model}: empty response`; continue }
+      const text = body?.candidates?.[0]?.content?.parts?.filter((p: any) => !p.thought).map((p: any) => p.text ?? '').join('') ?? ''
+      if (!text) { lastErr = `${model}: empty response`; errs.push(lastErr); continue }
       const parsed = JSON.parse(text.replace(/^```json\s*|```$/g, '').trim())
-      if (BANNED.test(JSON.stringify(parsed))) { lastErr = `${model}: output rejected by safety guardrail`; continue }
+      if (BANNED.test(JSON.stringify(parsed))) { lastErr = `${model}: output rejected by safety guardrail`; errs.push(lastErr); continue }
       return { result: parsed, model }
     } catch (e) {
-      lastErr = `${model}: ${(e as Error).message}`
+      lastErr = `${model}: ${(e as Error).message}`; errs.push(lastErr)
     }
   }
-  throw new Error(lastErr)
+  throw new Error(errs.length ? errs.join(' | ') : lastErr)
 }
 
 const strArr = (v: unknown, max: number) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.trim()).slice(0, max).map((x) => clip(x as string, 500)) : [])

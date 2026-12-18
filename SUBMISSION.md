@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Hosted application URL | **Pending** – not yet deployed to Vercel |
+| Hosted application URL | https://crystal-people-lite-vert.vercel.app (Vercel, HTTPS) |
 | GitHub repository | https://github.com/Keshavporwal03/Crystal-assignment |
 | Supabase project reference | `lfoybuklqvpfqscwvzrl` (https://lfoybuklqvpfqscwvzrl.supabase.co, eu-west-1, free plan) |
 | Technical document | [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md) |
